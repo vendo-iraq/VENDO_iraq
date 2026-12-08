@@ -541,6 +541,11 @@ onclick="showTab('importedFedshi')">
 onclick="showTab('reviews')">
 تقييمات العملاء
 </button>
+
+<button id="instagramChatsTab"
+onclick="showTab('instagramChats')">
+محادثات إنستغرام
+</button>
   
 </div>  <div id="globalMessage" class="message"></div>  </div>  <!-- إدارة المنتجات المحلية -->  <div id="productsSection">  <section class="panel">  <div class="toprow">  
 <h2 id="formTitle">إضافة منتج جديد</h2>  <button class="secondary" onclick="resetProductForm()">  
@@ -652,6 +657,25 @@ onclick="resetProductForm()">
       </button>
     </div>
     <div id="reviewsList"></div>
+  </section>
+</div>
+
+<!-- محادثات إنستغرام والتحكم بتوقف البوت -->
+<div id="instagramChatsSection" class="hidden">
+  <section class="panel">
+    <div class="toprow">
+      <div>
+        <h2>محادثات إنستغرام</h2>
+        <p id="instagramTakeoverCount" class="muted">المحادثات المتوقفة مؤقتاً.</p>
+      </div>
+      <button class="secondary" type="button" onclick="loadInstagramTakeovers()">
+        تحديث المحادثات
+      </button>
+    </div>
+    <p class="muted">
+      عندما ترسل رسالة يدوية من حساب VENDO إلى العميل، يتوقف البوت عن الرد على هذا العميل فقط. بعد انتهاء تدخلك اضغط «إعادة تشغيل البوت» لاستئناف الردود الآلية.
+    </p>
+    <div id="instagramTakeoversList"></div>
   </section>
 </div>
   
@@ -838,6 +862,7 @@ const ads=tab==="ads";
 const fedshi=tab==="fedshi";  
 const importedFedshi=tab==="importedFedshi";
 const reviews=tab==="reviews";
+const instagramChats=tab==="instagramChats";
   
 $("productsSection").classList.toggle("hidden",!products);  
 $("ordersSection").classList.toggle("hidden",!orders);  
@@ -846,6 +871,7 @@ $("adsSection").classList.toggle("hidden",!ads);
 $("fedshiSection").classList.toggle("hidden",!fedshi);  
 $("importedFedshiSection").classList.toggle("hidden",!importedFedshi);
 $("reviewsSection").classList.toggle("hidden",!reviews);
+$("instagramChatsSection").classList.toggle("hidden",!instagramChats);
   
 $("productsTab").classList.toggle("active",products);  
 $("ordersTab").classList.toggle("active",orders);  
