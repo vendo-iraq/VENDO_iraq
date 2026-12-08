@@ -965,6 +965,94 @@ await loadProducts();
   
 }  
   
+
+async function loadInstagramTakeovers(){
+  const list=$("instagramTakeoversList");
+  const count=$("instagramTakeoverCount");
+  if(!list||!count)return;
+
+  list.innerHTML='<div class="fedshi-empty">جاري تحميل المحادثات...</div>';
+
+  try{
+    const {data,error}=await db.rpc("vendo_list_human_takeovers");
+    if(error)throw error;
+
+    const rows=Array.isArray(data)?data:[];
+    count.textContent="عدد المحادثات المتوقفة مؤقتاً: "+rows.length;
+
+    if(!rows.length){
+      list.innerHTML='<div class="fedshi-empty">لا توجد محادثات متوقفة حالياً. البوت يعمل بصورة طبيعية مع العملاء.</div>';
+      return;
+    }
+
+    list.innerHTML=rows.map(row=>{
+      const session=row.session||{};
+      const sender=String(row.sender_id||"");
+      const customer=session.customer_name||session.name||"عميل إنستغرام";
+      const product=session.product_name||session.last_product_name||"لم يُحدد منتج محفوظ";
+      const updated=row.updated_at
+        ?new Date(row.updated_at).toLocaleString("ar-IQ")
+        :"غير متوفر";
+
+      return '<article class="order">'+
+        '<div class="toprow"><div>'+
+        '<h3>'+escapeHTML(customer)+'</h3>'+
+        '<div class="muted">معرّف المحادثة: '+escapeHTML(sender)+'</div>'+
+        '</div><span class="tag sale">البوت متوقف لهذا العميل</span></div>'+
+        '<div class="info">المنتج المرتبط: '+escapeHTML(product)+
+        '<br>آخر تحديث: '+escapeHTML(updated)+'</div>'+
+        '<div class="actions">'+
+        '<button type="button" class="secondary" data-instagram-resume="'+escapeHTML(sender)+'">إعادة تشغيل البوت لهذا العميل</button>'+
+        '</div></article>';
+    }).join("");
+
+  }catch(error){
+    console.error("Instagram takeover load error:",error);
+    count.textContent="تعذر تحميل المحادثات.";
+    list.innerHTML='<div class="error">تعذر تحميل المحادثات: '+escapeHTML(error.message||String(error))+'</div>';
+  }
+}
+
+async function resumeInstagramBot(senderId,button){
+  if(!senderId||button.disabled)return;
+
+  if(!confirm("هل تريد إعادة تشغيل الرد الآلي لهذا العميل؟"))return;
+
+  const oldText=button.textContent;
+  button.disabled=true;
+  button.textContent="جاري إعادة التشغيل...";
+
+  try{
+    const {error}=await db.rpc("vendo_set_human_takeover",{
+      p_sender_id:String(senderId),
+      p_enabled:false
+    });
+
+    if(error)throw error;
+
+    await loadInstagramTakeovers();
+
+    showMessage(
+      "globalMessage",
+      "تمت إعادة تشغيل البوت لهذا العميل. سيستأنف الرد عند وصول رسالته التالية.",
+      "success"
+    );
+
+  }catch(error){
+    console.error("Instagram bot resume error:",error);
+    alert("تعذر إعادة تشغيل البوت: "+(error.message||String(error)));
+    button.disabled=false;
+    button.textContent=oldText;
+  }
+}
+
+$("instagramTakeoversList").addEventListener("click",event=>{
+  const button=event.target.closest("[data-instagram-resume]");
+  if(button){
+    resumeInstagramBot(button.dataset.instagramResume,button);
+  }
+});
+
   
 async function logout(){  
   
