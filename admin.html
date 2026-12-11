@@ -576,8 +576,8 @@ required placeholder="مثلاً 9000">
 <label for="discountPrice">سعر التخفيض بالدينار (اختياري)</label>  
 <input id="discountPrice" type="number" min="1" step="1"  
 placeholder="اتركه فارغاً إذا لا يوجد تخفيض">  
-</div>  </div>  <div class="grid">  <div class="field">  
-<label style="display:flex;align-items:center;gap:9px;font-weight:normal">  
+</div>
+</div>
 
 <div class="grid">
 
@@ -602,19 +602,21 @@ placeholder="اتركه فارغاً إذا لا يوجد تخفيض">
 </label>
 </div>
 
+<div class="field">
+<label style="display:flex;align-items:center;gap:9px;font-weight:normal">
+<input id="isTrending" type="checkbox" style="width:auto;margin:0">
+منتج رائج
+</label>
 </div>
 
-<input id="isTrending" type="checkbox"  
-style="width:auto;margin:0">  
-منتج رائج  
-</label>  
-</div>  <div class="field">  
-<label style="display:flex;align-items:center;gap:9px;font-weight:normal">  
-<input id="isFeatured" type="checkbox"  
-style="width:auto;margin:0">  
-منتج مميز  
-</label>  
-</div>  </div>  <p class="muted">  
+<div class="field">
+<label style="display:flex;align-items:center;gap:9px;font-weight:normal">
+<input id="isFeatured" type="checkbox" style="width:auto;margin:0">
+منتج مميز
+</label>
+</div>
+
+</div>
 يجب أن يكون سعر التخفيض أقل من السعر الأصلي وأكبر من صفر.  
 </p>  <label for="productDescription">وصف المنتج</label>
 
