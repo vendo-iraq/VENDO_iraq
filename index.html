@@ -1149,10 +1149,16 @@ return tags.includes("offers") && validDiscount(p);
 break;
 
 case "latest":
+const latestNow=Date.now();
+const sevenDaysMs=7*24*60*60*1000;
+products=products.filter(p=>{
+const created=new Date(p.created_at||0).getTime();
+const age=latestNow-created;
+return Number.isFinite(created) && age>=0 && age<=sevenDaysMs;
+});
 products.sort((a,b)=>
 new Date(b.created_at||0)-new Date(a.created_at||0)
 );
-products=products.slice(0,12);
 break;
 
 case "views":
