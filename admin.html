@@ -2683,6 +2683,12 @@ $("discountPrice").value=p.discount_price??"";
   
 $("isTrending").checked=!!p.is_trending;  
 $("isFeatured").checked=!!p.is_featured;  
+
+const collectionTags=Array.isArray(p.collection_tags)?p.collection_tags:[];
+$("isBestSelling").checked=collectionTags.includes("best");
+$("isOfferCollection").checked=collectionTags.includes("offers");
+$("isMostViewed").checked=collectionTags.includes("views");
+  
 $("productActive").checked=!!p.is_active;  
   
 $("formTitle").textContent="تعديل المنتج";  
