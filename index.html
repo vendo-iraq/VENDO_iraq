@@ -1128,6 +1128,10 @@ products=products.filter(p=>p.season==="summer");
 break;
 
 case "best":
+products=products.filter(p=>{
+const tags=Array.isArray(p.collection_tags)?p.collection_tags:[];
+return tags.includes("best");
+});
 products.sort((a,b)=>
 Number(b.sold_count||0)-Number(a.sold_count||0)
 );
