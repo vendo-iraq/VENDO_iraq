@@ -2487,6 +2487,10 @@ const {error}=await db
 name:name,
 vendo_description:description,
 vendo_category:category,
+season:season,
+collection_tags:collection_tags,
+is_trending:is_trending,
+is_featured:is_featured,
 updated_at:new Date().toISOString()
 })
 .eq("id",productId);
