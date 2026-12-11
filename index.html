@@ -1356,6 +1356,21 @@ container.appendChild(back);
 }
 
 const filtered=getCollectionProducts();
+const fedshiCollectionMatches=activeCollection?fedshiProducts.filter(product=>{
+const tags=Array.isArray(product.collection_tags)?product.collection_tags:[];
+switch(activeCollection){
+case "winter": return product.season==="winter";
+case "summer": return product.season==="summer";
+case "best": return tags.includes("best");
+case "trending": return product.is_trending===true;
+case "offers": return tags.includes("offers")&&(product.variants||[]).some(v=>Number(v.original_price)>Number(v.sale_price)&&Number(v.sale_price)>0);
+case "views": return tags.includes("views");
+case "featured": return product.is_featured===true;
+default: return false;
+}
+}).filter(product=>!searchTerm||
+(product.name||"").toLowerCase().includes(searchTerm)||
+(product.description||"").toLowerCase().includes(searchTerm)):[];
 const fedshiMatches=getFilteredFedshiProducts();
 
 const hasCategorizedFedshiMatches=!activeCollection&&fedshiProducts.some(product=>{
