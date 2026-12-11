@@ -1380,7 +1380,7 @@ return (product.name||"").toLowerCase().includes(searchTerm)||
 (product.description||"").toLowerCase().includes(searchTerm);
 });
 
-if(!filtered.length&&!fedshiMatches.length&&!hasCategorizedFedshiMatches){
+if(!filtered.length&&!fedshiMatches.length&&!fedshiCollectionMatches.length&&!hasCategorizedFedshiMatches){
 
 const empty=document.createElement("div");
 empty.className="status";
