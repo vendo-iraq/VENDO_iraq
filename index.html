@@ -1162,6 +1162,10 @@ new Date(b.created_at||0)-new Date(a.created_at||0)
 break;
 
 case "views":
+products=products.filter(p=>{
+const tags=Array.isArray(p.collection_tags)?p.collection_tags:[];
+return tags.includes("views");
+});
 products.sort((a,b)=>
 Number(b.views_count||0)-Number(a.views_count||0)
 );
