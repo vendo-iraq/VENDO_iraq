@@ -1142,7 +1142,10 @@ products=products.filter(p=>p.is_trending===true);
 break;
 
 case "offers":
-products=products.filter(validDiscount);
+products=products.filter(p=>{
+const tags=Array.isArray(p.collection_tags)?p.collection_tags:[];
+return tags.includes("offers") && validDiscount(p);
+});
 break;
 
 case "latest":
