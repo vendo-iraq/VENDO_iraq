@@ -2454,10 +2454,21 @@ const card=button.closest(".product-card");
 const nameInput=card.querySelector("[data-fedshi-admin-name]");
 const descriptionInput=card.querySelector("[data-fedshi-admin-description]");
 const categoryInput=card.querySelector("[data-fedshi-admin-category]");
+const seasonInput=card.querySelector("[data-fedshi-admin-season]");
 
 const name=nameInput?.value.trim();
 const description=descriptionInput?.value.trim()||null;
 const category=categoryInput?.value||null;
+const season=seasonInput?.value||"all";
+
+const collection_tags=[
+card.querySelector("[data-fedshi-admin-best]")?.checked?"best":null,
+card.querySelector("[data-fedshi-admin-offers]")?.checked?"offers":null,
+card.querySelector("[data-fedshi-admin-views]")?.checked?"views":null
+].filter(Boolean);
+
+const is_trending=!!card.querySelector("[data-fedshi-admin-trending]")?.checked;
+const is_featured=!!card.querySelector("[data-fedshi-admin-featured]")?.checked;
 
 if(!name){
 alert("يرجى إدخال اسم المنتج.");
