@@ -1477,6 +1477,12 @@ season:$("productSeason").value,
 is_trending:$("isTrending").checked,  
   
 is_featured:$("isFeatured").checked,  
+
+collection_tags:[
+$("isBestSelling").checked?"best":null,
+$("isOfferCollection").checked?"offers":null,
+$("isMostViewed").checked?"views":null
+].filter(Boolean),
   
 discount_price:discountPrice,  
   
