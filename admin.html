@@ -2146,6 +2146,41 @@ ${escapeHTML(c)}
 </div>
 
 <div class="form-group">
+<div class="form-group">
+<label>موسم المنتج</label>
+<select data-fedshi-admin-season>
+<option value="all" ${(p.season||"all")==="all"?"selected":""}>طوال السنة</option>
+<option value="winter" ${p.season==="winter"?"selected":""}>شتوي</option>
+<option value="summer" ${p.season==="summer"?"selected":""}>صيفي</option>
+</select>
+</div>
+
+<div class="form-group" onclick="event.stopPropagation()">
+<label>
+<input type="checkbox" data-fedshi-admin-best ${Array.isArray(p.collection_tags)&&p.collection_tags.includes("best")?"checked":""}>
+ضمن الأكثر مبيعاً 🏆
+</label>
+
+<label>
+<input type="checkbox" data-fedshi-admin-offers ${Array.isArray(p.collection_tags)&&p.collection_tags.includes("offers")?"checked":""}>
+ضمن العروض والخصومات 🏷️
+</label>
+
+<label>
+<input type="checkbox" data-fedshi-admin-views ${Array.isArray(p.collection_tags)&&p.collection_tags.includes("views")?"checked":""}>
+ضمن الأكثر مشاهدة 👁️
+</label>
+
+<label>
+<input type="checkbox" data-fedshi-admin-trending ${p.is_trending?"checked":""}>
+منتج رائج 🔥
+</label>
+
+<label>
+<input type="checkbox" data-fedshi-admin-featured ${p.is_featured?"checked":""}>
+منتج مميز ⭐
+</label>
+</div>
 <label>رفع غلاف VENDO</label>
 <input
 type="file"
